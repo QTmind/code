@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chat with an AI assistant that checks SMS messages for spam.">
+    <title>SMS Guard — Spam Detection Chat</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+    <main class="page-shell">
+        <section class="chat-card" aria-labelledby="app-title">
+            <header class="chat-header">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3 5 6v5c0 4.6 2.9 8.1 7 10 4.1-1.9 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="brand-copy">
+                    <h1 id="app-title">SMS Guard</h1>
+                    <p><span class="status-dot" aria-hidden="true"></span>Spam detection assistant</p>
+                </div>
+                <button class="clear-button" id="clear-chat" type="button">Clear chat</button>
+            </header>
+
+            <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions">
+                <article class="message message--bot">
+                    <div class="avatar" aria-hidden="true">SG</div>
+                    <div class="message-content">
+                        <p class="sender">SMS Guard</p>
+                        <div class="bubble">
+                            <p>Hello! Paste an SMS message below and I’ll estimate whether it’s legitimate or spam.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="examples" id="examples" aria-label="Example messages">
+                <p>Try an example</p>
+                <div class="example-list">
+                    <button type="button" class="example-button" data-message="Congratulations! You won a free cash prize. Claim now!">Prize notification</button>
+                    <button type="button" class="example-button" data-message="Hey, are we still meeting for lunch tomorrow?">Lunch plan</button>
+                </div>
+            </div>
+
+            <details class="document-library" id="document-library">
+                <summary>
+                    <span>Document library</span>
+                    <span class="document-count" id="document-count">0</span>
+                </summary>
+                <div class="document-content">
+                    <p class="document-help">Upload UTF-8 TXT, Markdown, or CSV files up to 5 MB. Files are saved for future RAG and are not used in spam predictions yet.</p>
+                    <label class="sr-only" for="document-input">Document to upload</label>
+                    <input class="document-input" id="document-input" type="file" accept=".txt,.md,.csv,text/plain,text/markdown,text/csv">
+                    <p class="upload-status" id="upload-status" role="status"></p>
+                    <ul class="document-list" id="document-list" aria-label="Uploaded documents"></ul>
+                </div>
+            </details>
+
+            <form class="composer" id="chat-form">
+                <label class="sr-only" for="message-input">SMS message to classify</label>
+                <textarea id="message-input" name="message" rows="1" maxlength="5000" placeholder="Paste an SMS message…" required></textarea>
+                <button class="send-button" id="send-button" type="submit" aria-label="Classify message">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m21 3-7.5 18-3.2-7.3L3 10.5 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="m10.3 13.7 4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+            <p class="composer-hint">Enter to send <span aria-hidden="true">·</span> Shift + Enter for a new line</p>
+            <p class="disclaimer">Predictions are estimates. Avoid clicking suspicious links, even when a message is classified as legitimate.</p>
+        </section>
+    </main>
+</body>
+</html>

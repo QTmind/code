@@ -1,0 +1,5 @@
+Project knowledge base
+
+The support team meets every Tuesday at 10 AM.
+This UTF-8 text document is used to verify document uploads.
+It will be available to the retrieval pipeline when RAG is added.
